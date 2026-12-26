@@ -35,7 +35,7 @@ $('.abre-menu').onclick = () => { nav.showModal(); nav.scrollTop = 0 }
 $('.cerrar', nav).onclick = () => nav.close()
 $$('a', nav).forEach(a => { a.onclick = () => nav.close() })
 
-// elegí la tuya: foto grande; se pasa con flechas, números, teclado o el dedo
+// elegí la tuya: se pasa con los números, arrastrando la foto o con las flechas del teclado
 const elegir = $('.elegir'), muestra = $('.muestra')
 const cajas = CAJAS.map(({ n, alto }, i) => {
   const desc = catalogo['cajas-de-herramientas'].modelos.find(m => m[0] === `Caja N° ${n}`)[1].replaceAll(' x ', ' × ')
@@ -49,19 +49,19 @@ let cual = -1
 function elige(i, lado = i > cual ? 1 : -1) {
   if (i === cual) return
   const va = cajas[i], deja = cajas[cual]
-  // la que entra viene del lado de la flecha; la que sale se va para el otro
+  // la que entra viene de un costado de la pantalla; la que sale se va por el otro
   va.im.style.transition = 'none'; va.im.className = lado > 0 ? 'der' : 'izq'; va.im.offsetWidth; va.im.style.transition = ''
   va.im.className = 'va'; va.im.ariaHidden = false
   if (deja) { deja.im.className = lado > 0 ? 'izq' : 'der'; deja.im.ariaHidden = true }
   cual = i; cajas.forEach((c, j) => c.b.setAttribute('aria-pressed', i === j))
   const [medidas, extra] = va.desc.split(' · '), t = document.createElement('b'), d = document.createElement('span')
   t.textContent = `Caja N° ${va.n}`; d.append(medidas, document.createElement('br'), 'Chapa 24, ' + (extra || 'traba niquelada')); $('.ficha').replaceChildren(t, d)
+  if (deja && !quieto) [t, d].forEach((el, k) => el.animate([{ translate: `${lado * 70}px 0`, opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 480, delay: 120 + k * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }))
   $('.medida').style.setProperty('--r', va.r); $('.medida span').textContent = parseInt(va.desc) + ' mm'
   const a = $('.lleno', elegir); a.href = wa(`Hola, quiero cotizar la caja N° ${va.n} para mi ferretería.`); a.setAttribute('aria-label', `Cotizar la caja N° ${va.n} por WhatsApp`)
 }
 const pasa = l => elige((cual + l + cajas.length) % cajas.length, l)
 elige(cajas.findIndex(c => c.n === CAJA_INICIAL))
-$('.ant').onclick = () => pasa(-1); $('.sig').onclick = () => pasa(1)
 addEventListener('keydown', e => { const l = { ArrowLeft: -1, ArrowRight: 1 }[e.key], r = elegir.getBoundingClientRect(); if (l && !$('dialog[open]') && r.top < innerHeight / 2 && r.bottom > innerHeight / 2) { e.preventDefault(); pasa(l) } })
 let desde = null
 muestra.onpointerdown = e => { desde = e.clientX; muestra.setPointerCapture(e.pointerId) }

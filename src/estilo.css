@@ -32,21 +32,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%;background:#c3c8ca}
 .etiqueta{left:82.8%;top:49.2%;width:11.7%;height:auto;scale:1.7;rotate:-24deg;opacity:0;transition:scale .35s cubic-bezier(.2,.9,.3,1),rotate .35s cubic-bezier(.2,.9,.3,1),opacity .12s}
 .lista .etiqueta{scale:1;rotate:0deg;opacity:1}
 
-.elegir{--f:calc(var(--t)*.8);--y:clamp(98px,13vh,150px);--b:clamp(104px,15vh,150px)}
+.elegir{--f:calc(var(--t)*.8);--y:clamp(98px,13vh,150px);--b:clamp(196px,27.5vh,238px)}
 .elegir .fijo{background:#e1e5e6}.elegir h2{position:absolute;left:var(--m);top:var(--y);font-size:var(--f);white-space:nowrap}
 .numeros{position:absolute;z-index:1;right:calc(var(--m) - 12px);top:calc(var(--y) + var(--f)*.47 - 24px);display:flex}
-.numeros button{min-width:48px;height:48px;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;transition:color .18s,box-shadow .18s}
+.numeros button{-webkit-tap-highlight-color:transparent;min-width:48px;height:48px;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;transition:color .18s,box-shadow .18s}
 .numeros button:hover{color:var(--rojo)}.numeros button[aria-pressed=true]{color:var(--rojo);font-weight:850;box-shadow:inset 0 -3px var(--rojo)}
-.muestra{position:absolute;left:50%;translate:-50% 0;width:min(100vw - 2*var(--m) - 190px,1500px);top:calc(var(--y) + var(--f) + 1vh);bottom:calc(var(--b) + 48px);container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.muestra:active{cursor:grabbing}
-.muestra img{position:absolute;left:50%;bottom:0;width:min(100cqw,100cqh*var(--r));height:auto;translate:-50% 0;opacity:0;visibility:hidden;filter:drop-shadow(0 16px 14px #0f14162e);transition:translate .42s cubic-bezier(.2,.8,.2,1),opacity .22s,visibility 0s .42s}
-.muestra .izq{translate:-82% 0}.muestra .der{translate:-18% 0}.muestra .va{translate:-50% 0;opacity:1;visibility:visible;transition-delay:0s}
-.medida{position:absolute;left:50%;top:calc(100% + 16px);translate:-50% 0;width:min(100cqw,100cqh*var(--r));height:16px;border:solid var(--tinta);border-width:0 2px;transition:width .42s cubic-bezier(.2,.8,.2,1);background:linear-gradient(var(--tinta),var(--tinta)) 50% 50%/100% 2px no-repeat}
+.muestra{position:absolute;left:50%;translate:-50% 0;width:min(60vw,1240px);top:calc(var(--y) + var(--f) + 1vh);bottom:calc(var(--b) + 50px);container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.muestra:active{cursor:grabbing}
+.muestra img{position:absolute;left:50%;bottom:0;width:min(100cqw,100cqh*var(--r));height:auto;translate:-50% 0;visibility:hidden;filter:drop-shadow(0 16px 14px #0f14162e);transform-origin:50% 100%;transition:translate .75s cubic-bezier(.3,.85,.2,1),rotate .75s cubic-bezier(.3,1.5,.4,1),visibility 0s .75s}
+.muestra .izq{translate:calc(-50% - 104vw) 0;rotate:-7deg}.muestra .der{translate:calc(-50% + 104vw) 0;rotate:7deg}.muestra .va{translate:-50% 0;rotate:0deg;visibility:visible;transition-delay:0s}
+.medida{position:absolute;left:50%;top:calc(100% + 16px);translate:-50% 0;width:min(100cqw,100cqh*var(--r));height:16px;border:solid var(--tinta);border-width:0 2px;transition:width .75s cubic-bezier(.3,.85,.2,1);background:linear-gradient(var(--tinta),var(--tinta)) 50% 50%/100% 2px no-repeat}
 .medida span{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#e1e5e6;padding:0 14px;white-space:nowrap;font-size:.9em;font-weight:700;font-variant-numeric:tabular-nums}
-.flecha{position:absolute;z-index:2;top:calc((var(--y) + var(--f) + 100svh - var(--b))/2 - 20px);width:68px;height:68px;display:grid;place-items:center;background:#fff;transition:background .18s,color .18s}
-.flecha svg{width:28px;fill:none;stroke:currentColor;stroke-width:2.6;transition:translate .2s}@media(hover:hover){.flecha:hover{background:var(--rojo);color:#fff}}.flecha:active{background:var(--rojo);color:#fff}.flecha:active svg{translate:4px 0}.ant:active svg{translate:-4px 0}
-.ant{left:var(--m)}.sig{right:var(--m)}
-.control{position:absolute;left:var(--m);right:var(--m);bottom:clamp(20px,4vh,44px);display:flex;align-items:center;justify-content:space-between;gap:32px}
-.ficha{display:flex;align-items:center;gap:clamp(20px,2.4vw,38px);line-height:1.35}.ficha b{font-size:clamp(30px,3.2vw,50px);font-weight:850;font-stretch:118%;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.control{position:absolute;left:var(--m);right:var(--m);bottom:0;height:var(--b);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vh,18px);text-align:center}
+.ficha{display:grid;gap:8px;line-height:1.35}.ficha b{font-size:clamp(32px,3.4vw,54px);font-weight:850;font-stretch:118%;letter-spacing:-.03em;line-height:1;white-space:nowrap}
 .acciones{display:flex;align-items:center;gap:28px;white-space:nowrap}.acciones .enlace{order:-1;margin:0}
 .elegir .lleno{background:var(--rojo);color:#fff;font-weight:750;padding:18px 40px}.elegir .lleno:hover{background:var(--tinta)}
 .obra .fijo{background:#cfcdc7}.titulo{position:absolute;left:var(--m);top:clamp(104px,14vh,150px)}.titulo p{margin-top:.7em}
@@ -87,11 +84,9 @@ dialog{border:0;padding:0;margin:auto;width:min(680px,100% - 32px);max-height:mi
 @media(max-aspect-ratio:9/10){
  :root{--t:clamp(42px,12.4vw,104px)}
  .obra .ancla{top:10vh}
- .elegir{--f:var(--t);--y:clamp(84px,13svh,108px);--b:clamp(196px,26svh,224px)}
+ .elegir{--f:var(--t);--y:clamp(84px,13svh,108px);--b:clamp(178px,24svh,206px)}
  .numeros{left:var(--m);right:var(--m);top:calc(var(--y) + var(--f) + 6px)}.numeros button{flex:1;min-width:0;font-size:18px}
  .muestra{width:calc(100vw - 2*var(--m) + 12px);top:calc(var(--y) + var(--f) + 66px);bottom:calc(var(--b) + 5svh)}.muestra img{top:0;margin:auto 0}.medida{display:none}
- .flecha{top:auto;bottom:calc(var(--b) - 56px);width:56px;height:56px}
- .control{bottom:0;height:var(--b);flex-direction:column;justify-content:flex-start;gap:14px;text-align:center}.ficha{flex-direction:column;gap:8px}.ficha b{height:56px;display:grid;place-items:center;font-size:clamp(28px,8vw,46px)}
  .elegir .lleno{padding:15px 38px}
  .abre-menu{display:block}.menu{gap:18px}
  .menu nav{display:none}.cotizar{padding:13px 17px}
