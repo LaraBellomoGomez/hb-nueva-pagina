@@ -17,6 +17,7 @@
   <a href="#inicio" class="logo" aria-label="Metalúrgica HB, inicio"><img src="/img/hb.webp" width="309" height="224" alt=""></a>
   <nav aria-label="Principal"><a href="#productos">Productos</a><a href="#fabrica">La fábrica</a><a href="#contacto">Contacto</a></nav>
   <a class="cotizar" data-wa="cotizar" target="_blank" rel="noopener">Pedir cotización</a>
+  <button class="abre-menu" aria-haspopup="dialog">Menú</button>
 </header>
 <main>
   <section class="proceso" id="inicio" data-tono="claro">
@@ -40,6 +41,19 @@
     </div>
   </section>
 
+  <section class="elegir" id="cajas" data-tono="claro">
+    <div class="fijo">
+      <h2>Elegí <br>la tuya.</h2>
+      <div class="muestra"><div class="medida" aria-hidden="true"><span></span></div></div>
+      <div class="control">
+        <p class="pista">Tocá un número.</p>
+        <div class="numeros" role="group" aria-label="Número de caja"></div>
+        <p class="ficha" aria-live="polite"></p>
+        <div class="acciones"><a class="lleno" target="_blank" rel="noopener"></a><button class="enlace" data-cat="cajas-de-herramientas">Ver las 19</button></div>
+      </div>
+    </div>
+  </section>
+
   <section class="obra" data-tono="claro">
     <span class="ancla" id="productos"></span>
     <div class="fijo">
@@ -59,5 +73,10 @@
     <footer><span>San Roque 2736, José Ingenieros, Buenos Aires</span><a href="tel:+541147120219">011 4712-0219</a><a href="mailto:MetalurgicaHB@gmail.com">MetalurgicaHB@gmail.com</a><span>Lunes a viernes, 8 a 17 h</span></footer>
   </section>
 </main>
-<dialog aria-labelledby="d-t"><div class="hoja"><div class="cab"><h2 id="d-t"></h2><button class="cerrar">Cerrar</button></div><ul></ul><a class="lleno" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div></dialog>
+<dialog class="nav" aria-label="Menú">
+  <div class="cab"><img src="/img/hb.webp" alt="" width="309" height="224"><button class="cerrar">Cerrar</button></div>
+  <p>Productos</p><ul></ul>
+  <div class="otros"><a href="#cajas">Elegí tu caja</a><a href="#fabrica">La fábrica</a><a href="#contacto">Contacto</a></div>
+</dialog>
+<dialog class="modelos" aria-labelledby="d-t"><div class="hoja"><div class="cab"><h2 id="d-t"></h2><button class="cerrar">Cerrar</button></div><ul></ul><a class="lleno" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div></dialog>
 </body></html>

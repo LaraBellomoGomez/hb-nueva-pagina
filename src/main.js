@@ -1,7 +1,7 @@
 import '@fontsource-variable/archivo/wdth.css'
 import './estilo.css'
 import catalogo from './catalogo.json'
-import { WHATSAPP, MENSAJES, PRODUCTOS } from './contenido.js'
+import { WHATSAPP, MENSAJES, PRODUCTOS, CAJAS, CAJA_INICIAL } from './contenido.js'
 import { creaChapa } from './chapa.js'
 
 const BASE = import.meta.env.BASE_URL
@@ -14,16 +14,47 @@ const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`
 $$('[data-wa]').forEach(a => { a.href = wa(MENSAJES[a.dataset.wa]) })
 
 // ventana con los modelos
-const dlg = $('dialog')
+const dlg = $('.modelos')
 function abre(cat) {
   const c = catalogo[cat]; $('h2', dlg).textContent = c.titulo
   $('ul', dlg).replaceChildren(...c.modelos.map(([n, d]) => { const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = n; s.textContent = d; li.append(b, s); return li }))
   $('.lleno', dlg).href = wa(`Hola, quiero cotizar ${c.titulo.toLowerCase()} para mi ferretería.`)
   dlg.showModal(); $('ul', dlg).scrollTop = 0
 }
-$('.cerrar').onclick = () => dlg.close()
+$('.cerrar', dlg).onclick = () => dlg.close()
 dlg.onclick = e => { if (e.target === dlg) dlg.close() }
 $$('[data-cat]').forEach(b => { b.onclick = () => abre(b.dataset.cat) })
+
+// menú del celular: todos los productos, con la cantidad de modelos
+const nav = $('.nav')
+$('ul', nav).append(...Object.entries(catalogo).map(([cat, c]) => {
+  const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('span')
+  n.textContent = c.modelos.length === 1 ? '1 modelo' : `${c.modelos.length} modelos`; b.append(c.titulo, n); b.onclick = () => abre(cat); li.append(b); return li
+}))
+$('.abre-menu').onclick = () => { nav.showModal(); nav.scrollTop = 0 }
+$('.cerrar', nav).onclick = () => nav.close()
+$$('a', nav).forEach(a => { a.onclick = () => nav.close() })
+
+// elegí la tuya: un número por caja
+const elegir = $('.elegir'), muestra = $('.muestra'), MAYOR = 500
+const cajas = CAJAS.map(({ n, alto }, i) => {
+  const desc = catalogo['cajas-de-herramientas'].modelos.find(m => m[0] === `Caja N° ${n}`)[1].replaceAll(' x ', ' × ')
+  const ancho = parseInt(desc), im = new Image(1240, alto), b = document.createElement('button')
+  im.alt = `Caja N° ${n}`; im.style.width = ancho / MAYOR * 100 + '%'; im.dataset.src = `${BASE}img/caja-${n}.webp`
+  b.textContent = n; b.setAttribute('aria-label', `Caja N° ${n}`); b.onclick = () => elige(i)
+  muestra.append(im); $('.numeros').append(b); return { n, desc, ancho, im, b }
+})
+const cargaCajas = () => cajas.forEach(({ im }) => { if (!im.src) im.src = im.dataset.src })
+function elige(i) {
+  cajas.forEach((c, j) => { c.b.setAttribute('aria-pressed', i === j); c.im.className = i === j ? 'va' : j < i ? 'izq' : 'der'; c.im.ariaHidden = i !== j })
+  const { n, desc, ancho } = cajas[i], [medidas, extra] = desc.split(' · ')
+  const t = document.createElement('b'); t.textContent = `Caja N° ${n}`
+  $('.ficha').replaceChildren(t, document.createElement('br'), medidas, document.createElement('br'), 'Chapa 24, ' + (extra || 'traba niquelada'))
+  $('.medida').style.width = ancho / MAYOR * 100 + '%'; $('.medida span').textContent = ancho + ' mm'
+  const a = $('.lleno', elegir); a.textContent = `Cotizar la N° ${n}`; a.href = wa(`Hola, quiero cotizar la caja N° ${n} para mi ferretería.`)
+}
+elige(cajas.findIndex(c => c.n === CAJA_INICIAL))
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { cargaCajas(); o.disconnect() } }, { rootMargin: '250% 0px' }).observe(elegir)
 
 // productos de la obra
 const fila = $('.fila')
@@ -76,7 +107,7 @@ function cuadro(t) {
     items.forEach((el, i) => { const k = quieto || corre ? 1 : suave(lim((p - 0.02 - i * 0.12) / 0.26)); el.style.translate = `${(1 - k) * 110}vw 0` })
   }
   // color del menú según lo que tiene detrás
-  let tono = 'claro'; for (const s of [proceso, pintura, obra, $('.pedido')]) if (s.getBoundingClientRect().top <= 50) tono = s.dataset.tono
+  let tono = 'claro'; for (const s of [proceso, pintura, elegir, obra, $('.pedido')]) if (s.getBoundingClientRect().top <= 50) tono = s.dataset.tono
   if (menu.dataset.tono !== tono) menu.dataset.tono = tono
   sucio = false; requestAnimationFrame(cuadro)
 }
