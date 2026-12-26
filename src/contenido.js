@@ -10,7 +10,7 @@ export const CAJAS = [
   { n: 5, alto: 375 }, { n: 7, alto: 538 }, { n: 11, alto: 773 }, { n: 12, alto: 803 },
   { n: 14, alto: 795 }, { n: 16, alto: 1019 }, { n: 17, alto: 608 },
 ]
-export const CAJA_INICIAL = 14
+export const CAJA_INICIAL = 5
 // x = desde la izquierda, ancho = tamaño, y = cuánto sube desde el borde del piso (en una escena de 1440 x 810).
 // apoyos = puntos donde toca el piso, en % de la foto: [x, y, ancho de la sombra]
 export const PRODUCTOS = [

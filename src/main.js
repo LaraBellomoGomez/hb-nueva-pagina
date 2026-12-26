@@ -35,25 +35,38 @@ $('.abre-menu').onclick = () => { nav.showModal(); nav.scrollTop = 0 }
 $('.cerrar', nav).onclick = () => nav.close()
 $$('a', nav).forEach(a => { a.onclick = () => nav.close() })
 
-// elegí la tuya: un número por caja
-const elegir = $('.elegir'), muestra = $('.muestra'), MAYOR = 500
+// elegí la tuya: foto grande; se pasa con flechas, números, teclado o el dedo
+const elegir = $('.elegir'), muestra = $('.muestra')
 const cajas = CAJAS.map(({ n, alto }, i) => {
   const desc = catalogo['cajas-de-herramientas'].modelos.find(m => m[0] === `Caja N° ${n}`)[1].replaceAll(' x ', ' × ')
-  const ancho = parseInt(desc), im = new Image(1240, alto), b = document.createElement('button')
-  im.alt = `Caja N° ${n}`; im.style.width = ancho / MAYOR * 100 + '%'; im.dataset.src = `${BASE}img/caja-${n}.webp`
+  const im = new Image(1240, alto), b = document.createElement('button')
+  im.alt = `Caja N° ${n}`; im.style.setProperty('--r', 1240 / alto); im.className = 'der'; im.ariaHidden = true; im.draggable = false; im.dataset.src = `${BASE}img/caja-${n}.webp`
   b.textContent = n; b.setAttribute('aria-label', `Caja N° ${n}`); b.onclick = () => elige(i)
-  muestra.append(im); $('.numeros').append(b); return { n, desc, ancho, im, b }
+  muestra.append(im); $('.numeros').append(b); return { n, desc, r: 1240 / alto, im, b }
 })
 const cargaCajas = () => cajas.forEach(({ im }) => { if (!im.src) im.src = im.dataset.src })
-function elige(i) {
-  cajas.forEach((c, j) => { c.b.setAttribute('aria-pressed', i === j); c.im.className = i === j ? 'va' : j < i ? 'izq' : 'der'; c.im.ariaHidden = i !== j })
-  const { n, desc, ancho } = cajas[i], [medidas, extra] = desc.split(' · ')
-  const t = document.createElement('b'); t.textContent = `Caja N° ${n}`
-  $('.ficha').replaceChildren(t, document.createElement('br'), medidas, document.createElement('br'), 'Chapa 24, ' + (extra || 'traba niquelada'))
-  $('.medida').style.width = ancho / MAYOR * 100 + '%'; $('.medida span').textContent = ancho + ' mm'
-  const a = $('.lleno', elegir); a.textContent = `Cotizar la N° ${n}`; a.href = wa(`Hola, quiero cotizar la caja N° ${n} para mi ferretería.`)
+let cual = -1
+function elige(i, lado = i > cual ? 1 : -1) {
+  if (i === cual) return
+  const va = cajas[i], deja = cajas[cual]
+  // la que entra viene del lado de la flecha; la que sale se va para el otro
+  va.im.style.transition = 'none'; va.im.className = lado > 0 ? 'der' : 'izq'; va.im.offsetWidth; va.im.style.transition = ''
+  va.im.className = 'va'; va.im.ariaHidden = false
+  if (deja) { deja.im.className = lado > 0 ? 'izq' : 'der'; deja.im.ariaHidden = true }
+  cual = i; cajas.forEach((c, j) => c.b.setAttribute('aria-pressed', i === j))
+  const [medidas, extra] = va.desc.split(' · '), t = document.createElement('b'), d = document.createElement('span')
+  t.textContent = `Caja N° ${va.n}`; d.append(medidas, document.createElement('br'), 'Chapa 24, ' + (extra || 'traba niquelada')); $('.ficha').replaceChildren(t, d)
+  $('.medida').style.setProperty('--r', va.r); $('.medida span').textContent = parseInt(va.desc) + ' mm'
+  const a = $('.lleno', elegir); a.href = wa(`Hola, quiero cotizar la caja N° ${va.n} para mi ferretería.`); a.setAttribute('aria-label', `Cotizar la caja N° ${va.n} por WhatsApp`)
 }
+const pasa = l => elige((cual + l + cajas.length) % cajas.length, l)
 elige(cajas.findIndex(c => c.n === CAJA_INICIAL))
+$('.ant').onclick = () => pasa(-1); $('.sig').onclick = () => pasa(1)
+addEventListener('keydown', e => { const l = { ArrowLeft: -1, ArrowRight: 1 }[e.key], r = elegir.getBoundingClientRect(); if (l && !$('dialog[open]') && r.top < innerHeight / 2 && r.bottom > innerHeight / 2) { e.preventDefault(); pasa(l) } })
+let desde = null
+muestra.onpointerdown = e => { desde = e.clientX; muestra.setPointerCapture(e.pointerId) }
+muestra.onpointerup = e => { const dx = e.clientX - desde; if (desde !== null && Math.abs(dx) > 36) pasa(dx < 0 ? 1 : -1); desde = null }
+muestra.onpointercancel = () => { desde = null }
 new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { cargaCajas(); o.disconnect() } }, { rootMargin: '250% 0px' }).observe(elegir)
 
 // productos de la obra
