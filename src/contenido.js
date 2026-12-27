@@ -4,13 +4,19 @@ export const MENSAJES = {
   cotizar: 'Hola, quiero pedir una cotización para mi ferretería.',
   lista: 'Hola, quiero pedir la lista de precios mayorista.',
 }
-// Cajas de «Elegí la tuya»: solo las que tienen foto real (public/img/caja-NUMERO.webp). alto = alto de la foto con 1240 de ancho.
-// Las medidas salen de catalogo.json.
+// Cajas de la portada: solo las que tienen foto real (public/img/caja-NUMERO.webp). alto = alto de la foto con 1240 de ancho.
+// luz y fondo = color de la pantalla con esa caja (centro y bordes). manija = qué parte de la foto ocupa la manija arriba.
+// Las medidas (ancho x profundidad x alto) salen de catalogo.json.
 export const CAJAS = [
-  { n: 5, alto: 375 }, { n: 7, alto: 538 }, { n: 11, alto: 773 }, { n: 12, alto: 803 },
-  { n: 14, alto: 795 }, { n: 16, alto: 1019 }, { n: 17, alto: 608 },
+  { n: 5, manija: 0, alto: 375, luz: '#ee6a68', fondo: '#980e16' },
+  { n: 7, manija: 0.02, alto: 538, luz: '#f07c78', fondo: '#a8181e' },
+  { n: 11, manija: 0.035, alto: 773, luz: '#5fabd0', fondo: '#0f4666' },
+  { n: 12, manija: 0.11, alto: 803, luz: '#5590f0', fondo: '#082c7c' },
+  { n: 14, manija: 0.16, alto: 795, luz: '#6bb8a5', fondo: '#10443b' },
+  { n: 16, manija: 0.12, alto: 1019, luz: '#b9bdbf', fondo: '#474b4d' },
+  { n: 17, manija: 0.095, alto: 608, luz: '#7f8f97', fondo: '#36424a' },
 ]
-export const CAJA_INICIAL = 5
+export const CAJA_INICIAL = 7
 // x = desde la izquierda, ancho = tamaño, y = cuánto sube desde el borde del piso (en una escena de 1440 x 810).
 // apoyos = puntos donde toca el piso, en % de la foto: [x, y, ancho de la sombra]
 export const PRODUCTOS = [
@@ -24,4 +30,9 @@ export const PRODUCTOS = [
     apoyos: [[53, 99.3, 16], [96, 93.6, 15], [3, 86, 13], [42, 82, 13]] },
   { cat: 'porta-bultos', nombre: 'Porta bultos', img: 'portabultos', x: 1212, ancho: 190, prop: 736 / 1512, y: 6,
     apoyos: [[40, 96, 74], [85, 92.6, 30], [46, 77, 22]] },
+]
+// Tarjetas de «Todo lo que fabricamos», en orden. La de las cajas muestra la que esté elegida en la portada.
+export const ARTICULOS = [
+  { cat: 'cajas-de-herramientas' }, { cat: 'hormigoneras', img: 'hormigonera' }, { cat: 'carretillas', img: 'carretilla' },
+  { cat: 'porta-bultos', img: 'portabultos' }, { cat: 'escaleras', img: 'escalera' }, { cat: 'palas', img: 'pala' },
 ]

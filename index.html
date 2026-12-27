@@ -20,11 +20,43 @@
   <button class="abre-menu" aria-haspopup="dialog">Menú</button>
 </header>
 <main>
-  <section class="proceso" id="inicio" data-tono="claro">
-    <span class="ancla" id="fabrica"></span>
+  <section class="elegir" id="inicio" data-tono="oscuro">
+    <div class="fijo">
+      <div class="tapa">
+        <h1>Elegí la tuya.</h1>
+        <p class="sub">Fábrica de herramientas para la obra, desde 1966.</p>
+        <div class="numeros" role="group" aria-label="Número de caja"></div>
+        <div class="gigante" aria-hidden="true"></div>
+        <div class="control">
+          <p class="ficha" aria-live="polite"></p>
+          <div class="acciones"><a class="lleno cotiza" target="_blank" rel="noopener">Cotizar</a><button class="enlace" data-cat="cajas-de-herramientas">Ver las 19</button></div>
+        </div>
+        <button class="sigue"></button>
+      </div>
+      <div class="detalle">
+        <div class="gigante" aria-hidden="true"></div>
+        <div class="texto">
+          <h2></h2>
+          <p>La cortamos, plegamos, soldamos y pintamos en nuestra fábrica de José Ingenieros.</p>
+          <dl></dl>
+          <div class="acciones"><a class="lleno cotiza" target="_blank" rel="noopener">Cotizar</a><button class="enlace" data-cat="cajas-de-herramientas">Ver las 19</button></div>
+        </div>
+      </div>
+      <div class="muestra">
+        <div class="cotas" aria-hidden="true"><div class="ancho"><b></b></div><div class="alto"><b></b></div><div class="hondo"><i></i><b></b></div><div class="seña"><i></i><b></b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="articulos" id="productos" data-tono="claro">
+    <h2>Todo lo que fabricamos.</h2>
+    <ul></ul>
+  </section>
+
+  <section class="proceso" id="fabrica" data-tono="claro">
     <div class="fijo">
       <canvas aria-hidden="true"></canvas>
-      <div class="paso" data-de="-1" data-a=".27"><h1>Todo empieza con una chapa.</h1><p>Fabricamos en José Ingenieros, Buenos Aires, desde 1966.</p></div>
+      <div class="paso uno" data-de="-1" data-a=".27"><h2>Todo empieza con una chapa.</h2><p>Fabricamos en José Ingenieros, Buenos Aires, desde 1966.</p></div>
       <div class="paso" data-de=".3" data-a=".62"><h2>Se corta.<br>Se pliega.</h2><p><b>Caja N° 5</b><br>500 × 170 × 140 mm<br>Chapa 24, traba niquelada</p></div>
       <div class="paso claro" data-de=".65" data-a="2"><h2>Se suelda acá.</h2><p>Producción propia, pieza por pieza.</p></div>
     </div>
@@ -41,20 +73,7 @@
     </div>
   </section>
 
-  <section class="elegir" id="cajas" data-tono="claro">
-    <div class="fijo">
-      <h2>Elegí la tuya.</h2>
-      <div class="numeros" role="group" aria-label="Número de caja"></div>
-      <div class="muestra"><div class="medida" aria-hidden="true"><span></span></div></div>
-      <div class="control">
-        <p class="ficha" aria-live="polite"></p>
-        <div class="acciones"><a class="lleno" target="_blank" rel="noopener">Cotizar</a><button class="enlace" data-cat="cajas-de-herramientas">Ver las 19</button></div>
-      </div>
-    </div>
-  </section>
-
   <section class="obra" data-tono="claro">
-    <span class="ancla" id="productos"></span>
     <div class="fijo">
       <div class="escena">
         <div class="pared"></div><div class="piso"></div>
@@ -75,7 +94,7 @@
 <dialog class="nav" aria-label="Menú">
   <div class="cab"><img src="/img/hb.webp" alt="" width="309" height="224"><button class="cerrar">Cerrar</button></div>
   <p>Productos</p><ul></ul>
-  <div class="otros"><a href="#cajas">Elegí tu caja</a><a href="#fabrica">La fábrica</a><a href="#contacto">Contacto</a></div>
+  <div class="otros"><a href="#inicio">Elegí tu caja</a><a href="#fabrica">La fábrica</a><a href="#contacto">Contacto</a></div>
 </dialog>
 <dialog class="modelos" aria-labelledby="d-t"><div class="hoja"><div class="cab"><h2 id="d-t"></h2><button class="cerrar">Cerrar</button></div><ul></ul><a class="lleno" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div></dialog>
 </body></html>
